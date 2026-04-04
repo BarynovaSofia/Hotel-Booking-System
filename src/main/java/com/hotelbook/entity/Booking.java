@@ -54,6 +54,18 @@ public class Booking {
     @Column(nullable = false)
     private LocalDateTime createdAt;
 
+        //----- FOREIGN KEYS -----
+
+    //Гость который делает бронирование
+    @ManyToOne
+    @JoinColumn(name = "guest_id", nullable = false)
+    private Guest guest;
+
+    //Номер который бронируется
+    @ManyToOne
+    @JoinColumn(name = "room_id", nullable = false)
+    private Room room;
+
         //----- КОНСТРУКТОРЫ -----
 
     //Конструктор без параметров
@@ -68,12 +80,16 @@ public class Booking {
      * @param checkInDate - дата заезда
      * @param checkOutDate - дата выезда
      * @param totalPrice - общая цена
+     * @param guest - гость который бронирует
+     * @param room - номер который бронируется
      */
-    public Booking(LocalDate checkInDate, LocalDate checkOutDate, double totalPrice) {
+    public Booking(LocalDate checkInDate, LocalDate checkOutDate, double totalPrice, Guest guest, Room room) {
         this.checkInDate = checkInDate;
         this.checkOutDate = checkOutDate;
         this.totalPrice = totalPrice;
-        this.status = "PENDING"; // Новое бронирование - статус PENDING
+        this.guest = guest;
+        this.room = room;
+        this.status = "PENDING"; // Новое бронирование
         this.createdAt = LocalDateTime.now();
     }
 
@@ -104,7 +120,15 @@ public class Booking {
         return createdAt;
     }
 
-            //----- СЕТТЕРЫ -----
+    public Guest getGuest() {
+        return guest;
+    }
+
+    public Room getRoom() {
+        return room;
+    }
+
+    //----- СЕТТЕРЫ -----
 
 
     public void setId(int id) {
@@ -131,6 +155,14 @@ public class Booking {
         this.createdAt = createdAt;
     }
 
+    public void setGuest(Guest guest) {
+        this.guest = guest;
+    }
+
+    public void setRoom(Room room) {
+        this.room = room;
+    }
+
     /**
      * Вычислить количество ночей бронирования
      * @return количество ночей между заездом и выездом
@@ -147,7 +179,8 @@ public class Booking {
                 ", checkOutDate=" + checkOutDate +
                 ", totalPrice=" + totalPrice +
                 ", status='" + status + '\'' +
-                ", createdAt=" + createdAt +
+                ", guest=" + (guest != null ? guest.getFirstName() : "null") +
+                ", room=" + (room != null ? room.getRoomNumber() : "null") +
                 '}';
     }
 }

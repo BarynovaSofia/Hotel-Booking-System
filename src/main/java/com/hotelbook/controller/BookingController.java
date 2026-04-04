@@ -2,7 +2,11 @@ package com.hotelbook.controller;
 
 
 import com.hotelbook.entity.Booking;
+import com.hotelbook.entity.Guest;
+import com.hotelbook.entity.Room;
 import com.hotelbook.service.BookingService;
+import com.hotelbook.service.GuestService;
+import com.hotelbook.service.RoomService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,29 +23,21 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/bookings")
 public class BookingController {
+    private GuestService guestService;
+    private RoomService roomService;
     private BookingService bookingService;
 
-    /**
-     * Constructor Injection - внедрение зависимости через конструктор
-     * @param bookingService - сервис для работы с бронированиями
-     */
-    public BookingController(BookingService bookingService) {
+    public BookingController(BookingService bookingService, GuestService guestService, RoomService roomService) {
         this.bookingService = bookingService;
+        this.guestService = guestService;
+        this.roomService = roomService;
     }
 
-    /**
-     * GET /api/bookings - получить все бронирования
-     * @return List<Booking> - список всех бронирований в формате JSON
-     */
     @GetMapping
     public List<Booking> getAllBookings() {
         return bookingService.getAllBookings();
     }
 
-    /**
-     * GET /api/bookings/{id} - получить бронирование по ID
-     * @return Booking - бронирование в формате JSON
-     */
     @GetMapping("/{id}")
     public Booking getBookingById(@PathVariable int id) {
         return bookingService.getBookingById(id);
@@ -62,41 +58,38 @@ public class BookingController {
 
     /**
      * POST /api/bookings - создать новое бронирование
-     * @RequestBody Booking booking - новое бронирование из JSON
-     * @return Booking - сохранённое бронирование (с ID и статусом PENDING)
+     * @param guestId - ID гостя
+     * @param roomId - ID номера
+     * @param booking - данные бронирования (даты и цена)
+     * @return Booking - сохранённое бронирование с ID
      */
     @PostMapping
-    public Booking createBooking(@RequestBody Booking booking) {
+    public Booking createBooking(
+            @RequestParam int guestId,
+            @RequestParam int roomId,
+            @RequestBody Booking booking) {
+
+        Guest guest = guestService.getGuestById(guestId);
+        Room room = roomService.getRoomById(roomId);
+
+        booking.setGuest(guest);
+        booking.setRoom(room);
+
+        // Сохраняем бронирование с реальными объектами
         return bookingService.createBooking(booking);
     }
 
-    /**
-     * PUT /api/bookings/{id} - обновить бронирование
-     * @PathVariable int id - ID бронирования для обновления
-     * @RequestBody Booking booking - новые данные бронирования
-     * @return Booking - обновленное бронирование
-     */
     @PutMapping("/{id}")
     public Booking updateBooking(@PathVariable int id, @RequestBody Booking booking) {
         booking.setId(id);
         return bookingService.updateBooking(booking);
     }
 
-    /**
-     * PUT /api/bookings/{id}/confirm - подтвердить бронирование
-     * Изменяет статус бронирования с PENDING на CONFIRMED
-     * @return Booking - подтвержденное бронирование
-     */
     @PutMapping("/{id}/confirm")
     public Booking confirmBooking(@PathVariable int id) {
         return bookingService.confirmBooking(id);
     }
 
-    /**
-     * PUT /api/bookings/{id}/cancel - отменить бронирование
-     * Изменяет статус бронирования на CANCELLED
-     * @return Booking - отменённое бронирование
-     */
     @PutMapping("/{id}/cancel")
     public Booking cancelBooking(@PathVariable int id) {
         return bookingService.cancelBooking(id);

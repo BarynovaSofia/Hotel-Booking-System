@@ -3,6 +3,8 @@ package com.hotelbook.entity;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Guest - Entity класс для представления гостя (посетителя отеля)
@@ -44,11 +46,21 @@ public class Guest {
     @Column(nullable = false)
     private LocalDateTime createdAt;
 
+    //Список всех бронирований этого гостя
+    @OneToMany(mappedBy = "guest", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+    private List<Booking> bookings = new ArrayList<>();
+
+    //Список всех отзывов которые написал этот гость
+    @OneToMany(mappedBy = "guest", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+    private List<Review> reviews = new ArrayList<>();
+
     // ----- КОНСТРУКТОРЫ -----
 
     // Конструктор без параметров (нужен для JPA/Hibernate)
     public Guest() {
         this.createdAt = LocalDateTime.now();
+        this.bookings = new ArrayList<>();
+        this.reviews = new ArrayList<>();
     }
 
     /**
@@ -64,6 +76,9 @@ public class Guest {
         this.lastName = lastName;
         this.email = email;
         this.phoneNumber = phoneNumber;
+        this.createdAt = LocalDateTime.now();
+        this.bookings = new ArrayList<>();
+        this.reviews = new ArrayList<>();
     }
 
     // ----- ГЕТТЕРЫ -----
@@ -92,6 +107,14 @@ public class Guest {
         return createdAt;
     }
 
+    public List<Booking> getBookings() {
+        return bookings;
+    }
+
+    public List<Review> getReviews() {
+        return reviews;
+    }
+
     // ----- СЕТТЕРЫ -----
 
     public void setId(int id) {
@@ -118,6 +141,14 @@ public class Guest {
         this.createdAt = createdAt;
     }
 
+    public void setBookings(List<Booking> bookings) {
+        this.bookings = bookings;
+    }
+
+    public void setReviews(List<Review> reviews) {
+        this.reviews = reviews;
+    }
+
     @Override
     public String toString() {
         return "Guest{" +
@@ -127,6 +158,8 @@ public class Guest {
                 ", email='" + email + '\'' +
                 ", phoneNumber='" + phoneNumber + '\'' +
                 ", createdAt=" + createdAt +
+                ", bookings=" + bookings.size() +
+                ", reviews=" + reviews.size() +
                 '}';
     }
 }
