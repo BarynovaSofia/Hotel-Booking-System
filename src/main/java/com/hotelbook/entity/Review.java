@@ -2,6 +2,10 @@ package com.hotelbook.entity;
 
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 import java.time.LocalDateTime;
 
@@ -17,16 +21,15 @@ public class Review {
     /**
      * Рейтинг (оценка) отеля/номера
      * Значение от 1 до 5
-     * @Column(nullable = false) - поле ОБЯЗАТЕЛЬНОЕ
      */
     @Column(nullable = false)
+    @Min(value = 1, message = "Rating must be at least 1")
+    @Max(value = 5, message = "Rating must not exceed 5")
     private int rating;
 
-    /**
-     * Текст отзыва (комментарий от гостя)
-     * @Column(columnDefinition = "TEXT") - большой текст (может быть длинным)
-     */
+    // Текст отзыва (комментарий от гостя)
     @Column(columnDefinition = "TEXT")
+    @Size(min = 10, max = 1000, message = "Comment must be between 10 and 1000 characters")
     private String comment;
 
     /**
@@ -41,11 +44,13 @@ public class Review {
     //Гость который написал отзыв
     @ManyToOne
     @JoinColumn(name = "guest_id", nullable = false)
+    @NotNull(message = "Guest cannot be null")
     private Guest guest;
 
     //Номер/отель который оценивается в отзыве
     @ManyToOne
     @JoinColumn(name = "room_id", nullable = false)
+    @NotNull(message = "Room cannot be null")
     private Room room;
 
            //----- КОНСТРУКТОРЫ -----

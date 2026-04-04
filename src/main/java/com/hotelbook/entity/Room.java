@@ -1,58 +1,47 @@
 package com.hotelbook.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.DecimalMax;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.NotBlank;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /**
  * Room - Entity класс для представления номера в отеле
- * @Entity - говорит Hibernate что это класс который нужно маппить на таблицу БД
- * @Table(name = "rooms") - название таблицы в БД
  */
 
 @Entity
 @Table(name = "rooms")
 public class Room {
 
-    /**
-     * @Id - первичный ключ таблицы
-     * @GeneratedValue - значение генерируется автоматически (как auto-increment в SQL)
-     * GenerationType.IDENTITY - использует встроенный механизм БД для генерации ID
-     */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
-    /**
-     * @Column - аннотация для настройки столбца
-     * nullable = false - поле не может быть NULL (ОБЯЗАТЕЛЬНОЕ)
-     */
+    //Номер комнаты
+    @Column(nullable = false)
+    @NotBlank(message = "Room number cannot be empty")
     private String roomNumber;
 
-    /**
-     * Тип номера: Single, Double, Suite и т.д.
-     * nullable = false - поле ОБЯЗАТЕЛЬНОЕ
-     */
+    // Тип номера: Single, Double, Suite и т.д.
     @Column(nullable = false)
+    @NotBlank(message = "Room type cannot be empty")
     private String type;
 
-    /**
-     * Цена за одну ночь (например 100.50)
-     * nullable = false - поле ОБЯЗАТЕЛЬНОЕ
-     */
+     // Цена за одну ночь
     @Column(nullable = false)
+    @DecimalMin(value = "0.01", inclusive = false, message = "Price must be greater than 0")
+    @DecimalMax(value = "10000.00", message = "Price cannot exceed 10000")
     private double price;
 
-    /**
-     * Доступен ли номер для бронирования
-     * true = свободен, false = забронирован
-     * nullable = false - поле ОБЯЗАТЕЛЬНОЕ
-     */
+    // Доступен ли номер для бронирования
     @Column(nullable = false)
     private boolean isAvailable;
 
                  // ----- ОТНОШЕНИЯ -----
+
     //Список всех бронирований для этого номера
     @OneToMany(mappedBy = "room", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     private List<Booking> bookings = new ArrayList<>();
@@ -62,11 +51,12 @@ public class Room {
     private List<Review> reviews = new ArrayList<>();
 
                 // ----- КОНСТРУКТОРЫ -----
-    /**
-     * Конструктор без параметров (нужен для JPA/Hibernate)
-     * Hibernate использует этот конструктор когда загружает данные из БД
-     */
-    public Room() {}
+
+    //Конструктор без параметров (нужен для JPA/Hibernate)
+    public Room() {
+        this.bookings = new ArrayList<>();
+        this.reviews = new ArrayList<>();
+    }
 
     /**
      * Конструктор с параметрами для удобного создания новых номеров
@@ -79,6 +69,8 @@ public class Room {
         this.type = type;
         this.price = price;
         this.isAvailable = true;
+        this.bookings = new ArrayList<>();
+        this.reviews = new ArrayList<>();
     }
 
     public int getId() {

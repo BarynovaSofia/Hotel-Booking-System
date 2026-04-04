@@ -1,6 +1,9 @@
 package com.hotelbook.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -21,22 +24,27 @@ public class Guest {
 
     // Имя гостя
     @Column(nullable = false)
+    @NotBlank(message = "First name cannot be empty")
     private String firstName;
 
     // Фамилия гостя
     @Column(nullable = false)
+    @NotBlank(message = "Last name cannot be empty")
     private String lastName;
 
-    /**
-     * Email гостя
-     * @Column(nullable = false, unique = true) - поле ОБЯЗАТЕЛЬНОЕ и УНИКАЛЬНОЕ
-     * unique = true - в таблице не может быть двух гостей с одинаковым email
-     */
+     //Email гостя
     @Column(nullable = false, unique = true)
+    @NotBlank(message = "Email cannot be empty")
+    @Email(message = "Email must be valid (e.g., user@example.com)")
     private String email;
 
     // Номер телефона гостя
     @Column(nullable = false)
+    @NotBlank(message = "Phone number cannot be empty")
+    @Pattern(
+            regexp = "^\\+?[0-9]{10,}$",
+            message = "Phone number must contain at least 10 digits (e.g., +1234567890 or 1234567890)"
+    )
     private String phoneNumber;
 
     /**
@@ -45,6 +53,8 @@ public class Guest {
      */
     @Column(nullable = false)
     private LocalDateTime createdAt;
+
+    // ----- ОТНОШЕНИЯ -----
 
     //Список всех бронирований этого гостя
     @OneToMany(mappedBy = "guest", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
@@ -65,7 +75,6 @@ public class Guest {
 
     /**
      * Конструктор с параметрами для удобного создания новых гостей
-     *
      * @param firstName - имя гостя
      * @param lastName - фамилия гостя
      * @param email - email для контакта

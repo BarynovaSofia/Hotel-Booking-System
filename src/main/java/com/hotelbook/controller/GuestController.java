@@ -2,22 +2,16 @@ package com.hotelbook.controller;
 
 import com.hotelbook.entity.Guest;
 import com.hotelbook.service.GuestService;
+import jakarta.validation.Valid;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-/**
- * GuestController - контроллер для обработки HTTP запросов к гостям
- * @RequestMapping("/api/guests") - базовый путь для всех методов
- * Примеры путей:
- * - GET /api/guests - все гости
- * - GET /api/guests/1 - гость с ID 1
- * - POST /api/guests - создать гостя
- */
-
+  //GuestController - контроллер для обработки HTTP запросов к гостям
 @RestController
 @RequestMapping("/api/guests")
-public class GuestController {
+public class  GuestController {
 
     private GuestService guestService;
 
@@ -28,7 +22,6 @@ public class GuestController {
     /**
      * GET /api/guests - получить всех гостей
      * HTTP запрос: GET http://localhost:8080/api/guests
-     * @return List<Guest> - список гостей в формате JSON
      */
     @GetMapping
     public List<Guest> getAllGuests() {
@@ -38,7 +31,6 @@ public class GuestController {
     /**
      * GET /api/guests/{id} - получить гостя по ID
      * HTTP запрос: GET http://localhost:8080/api/guests/1
-     * @return Guest - гость в формате JSON
      */
     @GetMapping("/{id}")
     public Guest getGuestById(@PathVariable int id) {
@@ -47,7 +39,14 @@ public class GuestController {
 
     // создать нового гостя
     @PostMapping
-    public Guest createGuest(@RequestBody Guest guest) {
+    public Guest createGuest(@Valid @RequestBody Guest guest, BindingResult bindingResult) {
+        if (bindingResult.hasErrors()) {
+            String errorMessages = bindingResult.getAllErrors()
+                    .stream()
+                    .map(error -> error.getDefaultMessage())
+                    .reduce("", (acc, msg) -> acc + msg + ", ");
+            throw new IllegalArgumentException("Validation error: " + errorMessages);
+        }
         return guestService.createGuest(guest);
     }
 
