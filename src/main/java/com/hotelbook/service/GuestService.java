@@ -1,6 +1,8 @@
 package com.hotelbook.service;
 
 import com.hotelbook.entity.Guest;
+import com.hotelbook.exception.ResourceNotFoundException;
+import com.hotelbook.exception.ValidationException;
 import com.hotelbook.repository.GuestRepository;
 import org.springframework.stereotype.Service;
 
@@ -11,10 +13,6 @@ import java.util.List;
 public class GuestService {
     private GuestRepository guestRepository;
 
-    /**
-     * Constructor Injection - способ внедрения зависимостей
-     * @param guestRepository - репозиторий для работы с гостями
-     */
     public GuestService(GuestRepository guestRepository) {
         this.guestRepository = guestRepository;
     }
@@ -27,58 +25,58 @@ public class GuestService {
     /**
      * Получить гостя по ID
      * @param id - ID гостя для поиска
-     * @return Guest - найденный гость
-     * @throws RuntimeException если гость не найден
+     * @throws ResourceNotFoundException если гость не найден
      */
     public Guest getGuestById(int id) {
         return guestRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Guest not found with id: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Guest with id " + id + " not found"));
     }
 
     /**
      * Получить гостя по email
      * @param email - email гостя для поиска
-     * @return Guest - найденный гость
-     * @throws RuntimeException если гость не найден
+     * @throws ResourceNotFoundException
      */
     public Guest getGuestByEmail(String email) {
         return guestRepository.findByEmailIgnoreCase(email)
-                .orElseThrow(() -> new RuntimeException("Guest not found with email: " + email));
+                .orElseThrow(() -> new ResourceNotFoundException("Guest not found with email: " + email + " not found"));
 
     }
 
     /**
      * Создать нового гостя (зарегистрировать в системе)
-     * 1. Проверяем не существует ли уже гость с таким email
-     * 2. Если существует - выбрасываем ошибку
-     * 3. Если нет - сохраняем гостя в БД
-     * 4. Возвращаем сохранённого гостя (с ID)
-     *
      * @param guest - объект гостя для сохранения
      * @return Guest - сохранённый гость (с ID)
-     * @throws RuntimeException если email уже зарегистрирован
+     * @throws ValidationException если email уже зарегистрирован
      */
     public Guest createGuest(Guest guest) {
         if (guestRepository.existsByEmailIgnoreCase(guest.getEmail())) {
-            throw new RuntimeException("Guest with email " + guest.getEmail() + " already exists");
+            throw new ValidationException("Guest with email " + guest.getEmail() + " already exists. Email must be unique.");
         }
         return guestRepository.save(guest);
     }
 
     /**
      * Обновить информацию гостя
-     * @param guest - гость с обновлёнными данными
+     * @param guest - гость с обновлёнными данными (должен содержать ID)
      * @return Guest - обновленный гость
+     * @throws ResourceNotFoundException если гость с таким ID не существует
      */
     public Guest updateGuest(Guest guest) {
+        if (!guestRepository.existsById(guest.getId())) {
+            throw new ResourceNotFoundException("" + guest.getId() + " not found. Cannot update non-existent guest.");
+        }
         return guestRepository.save(guest);
     }
 
     /**
      * Удалить гостя по ID
      * @param id - ID гостя для удаления
+     * @throws ResourceNotFoundException если гость не найден
      */
     public void deleteGuest(int id) {
-        guestRepository.deleteById(id);
+        if (!guestRepository.existsById(id)) {
+            throw new ResourceNotFoundException("Guest with id " + id + " not found. Cannot delete non-existent guest.");
+        }
     }
 }

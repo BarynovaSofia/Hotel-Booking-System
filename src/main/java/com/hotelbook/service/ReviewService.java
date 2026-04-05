@@ -1,18 +1,20 @@
 package com.hotelbook.service;
 
-import com.hotelbook.entity.Review;
-import com.hotelbook.repository.ReviewRepository;
 import org.springframework.stereotype.Service;
-
+import com.hotelbook.repository.ReviewRepository;
+import com.hotelbook.entity.Review;
+import com.hotelbook.exception.ResourceNotFoundException;
+import com.hotelbook.exception.ValidationException;
 import java.util.List;
 
-//ReviewService - сервис для обработки бизнес-логики отзывов
+/**
+ * ReviewService - сервис для обработки бизнес-логики отзывов
+ */
 @Service
 public class ReviewService {
     private ReviewRepository reviewRepository;
 
     /**
-     * Constructor Injection
      * @param reviewRepository - репозиторий для работы с отзывами
      */
     public ReviewService(ReviewRepository reviewRepository) {
@@ -21,7 +23,6 @@ public class ReviewService {
 
     /**
      * Получить все отзывы из БД
-     * @return List<Review> - список всех отзывов
      */
     public List<Review> getAllReviews() {
         return reviewRepository.findAll();
@@ -30,29 +31,29 @@ public class ReviewService {
     /**
      * Получить отзыв по ID
      * @param id - ID отзыва для поиска
-     * @return Review - найденный отзыв
-     * @throws RuntimeException если отзыв не найден
+     * @throws ResourceNotFoundException если отзыв не найден
      */
     public Review getReviewById(int id) {
         return reviewRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Review not found with id: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Review with id " + id + " not found"));
     }
 
     /**
      * Получить все отзывы с определённым рейтингом
      * @param rating - рейтинг для поиска (1-5)
-     * @return List<Review> - список отзывов с этим рейтингом
+     * @throws ValidationException если рейтинг вне диапазона
      */
     public List<Review> getReviewsByRating(int rating) {
         if (rating < 1 || rating > 5) {
-            throw new IllegalArgumentException("Rating must be between 1 and 5");
+            throw new ValidationException(
+                    "Rating must be between 1 and 5. Received: " + rating
+            );
         }
         return reviewRepository.findByRating(rating);
     }
 
     /**
      * Вычислить средний рейтинг всех отзывов
-     * @return средний рейтинг (от 1 до 5)
      */
     public double getAverageRating() {
         List<Review> reviews = getAllReviews();
@@ -68,12 +69,18 @@ public class ReviewService {
     /**
      * Создать новый отзыв
      * @param review - объект отзыва для сохранения
-     * @return Review - сохранённый отзыв (с ID)
-     * @throws IllegalArgumentException если рейтинг вне диапазона 1-5
+     * @throws ValidationException если рейтинг некорректен
      */
     public Review createReview(Review review) {
         if (review.getRating() < 1 || review.getRating() > 5) {
-            throw new IllegalArgumentException("Rating must be between 1 and 5");
+            throw new ValidationException(
+                    "Rating must be between 1 and 5. Received: " + review.getRating()
+            );
+        }
+        if (review.getComment() != null && review.getComment().length() < 10) {
+            throw new ValidationException(
+                    "Comment must be at least 10 characters long. Received: " + review.getComment().length() + " characters"
+            );
         }
         return reviewRepository.save(review);
     }
@@ -81,17 +88,36 @@ public class ReviewService {
     /**
      * Обновить отзыв
      * @param review - отзыв с обновлёнными данными
-     * @return Review - обновленный отзыв
+     * @throws ResourceNotFoundException если отзыв не найден
+     * @throws ValidationException если данные некорректны
      */
     public Review updateReview(Review review) {
+        if (!reviewRepository.existsById(review.getId())) {
+            throw new ResourceNotFoundException(
+                    "Review with id " + review.getId() + " not found. Cannot update non-existent review."
+            );
+        }
+
+        if (review.getRating() < 1 || review.getRating() > 5) {
+            throw new ValidationException(
+                    "Rating must be between 1 and 5. Received: " + review.getRating()
+            );
+        }
         return reviewRepository.save(review);
     }
 
     /**
      * Удалить отзыв по ID
      * @param id - ID отзыва для удаления
+     * @throws ResourceNotFoundException если отзыв не найден
      */
     public void deleteReview(int id) {
+        if (!reviewRepository.existsById(id)) {
+            throw new ResourceNotFoundException(
+                    "Review with id " + id + " not found. Cannot delete non-existent review."
+            );
+        }
+
         reviewRepository.deleteById(id);
     }
 }
