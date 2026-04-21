@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- ===== ПАТТЕРН ФОРМАТА ЛОГОВ ===== -->
+    <!-- %d - дата/время | %5p - уровень | %logger{36} - имя класса | %m - сообщение -->
+    <property name="LOG_PATTERN" value="%d{yyyy-MM-dd HH:mm:ss} [%5p] [%logger{36}] - %m%n"/>
+    <property name="LOG_FILE" value="logs/hotel-booking.log"/>
+
+    <!-- ===== APPENDER 1: вывод в консоль ===== -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
+
+    <!-- ===== APPENDER 2: запись в файл с ротацией ===== -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_FILE}</file>
+
+        <!-- Ротация файлов: новый файл каждый день, хранить 30 дней, макс 100MB -->
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/hotel-booking.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+            <totalSizeCap>100MB</totalSizeCap>
+        </rollingPolicy>
+
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
+
+    <!-- ===== УРОВНИ ЛОГИРОВАНИЯ ПО ПАКЕТАМ ===== -->
+
+    <!-- Наш код - DEBUG (видим все логи включая debug) -->
+    <logger name="com.hotelbook" level="DEBUG" additivity="false">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="FILE"/>
+    </logger>
+
+    <!-- Spring Framework - только WARN (не засорять логи) -->
+    <logger name="org.springframework" level="WARN"/>
+
+    <!-- Hibernate SQL запросы - DEBUG (видим SQL в консоли) -->
+    <logger name="org.hibernate.SQL" level="DEBUG">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="FILE"/>
+    </logger>
+
+    <!-- Spring Security - INFO (видим что происходит с аутентификацией) -->
+    <logger name="org.springframework.security" level="INFO"/>
+
+    <!-- ===== ROOT (все остальные классы) - INFO ===== -->
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="FILE"/>
+    </root>
+
+</configuration>

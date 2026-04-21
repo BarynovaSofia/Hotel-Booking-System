@@ -46,10 +46,9 @@ public class Booking {
 
     /**
      * Статус бронирования
-     * Возможные значения: "PENDING", "CONFIRMED", "CANCELLED"
-     * - PENDING (в ожидании) - только что создано, ждёт подтверждения
-     * - CONFIRMED (подтверждено) - администратор одобрил
-     * - CANCELLED (отменено) - гость отменил или администратор отменил
+     * - PENDING (в ожидании)
+     * - CONFIRMED (подтверждено)
+     * - CANCELLED (отменено)
      */
     @Column(nullable = false)
     private String status;
@@ -101,8 +100,6 @@ public class Booking {
         this.createdAt = LocalDateTime.now();
     }
 
-         // ----- ГЕТТЕРЫ -----
-
 
     public int getId() {
         return id;
@@ -136,7 +133,6 @@ public class Booking {
         return room;
     }
 
-    //----- СЕТТЕРЫ -----
 
 
     public void setId(int id) {

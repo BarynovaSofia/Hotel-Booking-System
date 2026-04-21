@@ -1,0 +1,19 @@
+2026-04-21 18:15:46 [ INFO] [com.hotelbook.service.RoomService] - Creating room: number=101, type=Double, price=150.0
+2026-04-21 18:15:46 [ INFO] [com.hotelbook.service.RoomService] - Room created successfully with id: 1, number: 101
+2026-04-21 18:15:46 [DEBUG] [com.hotelbook.service.RoomService] - Fetching room by id: 1
+2026-04-21 18:15:46 [ INFO] [com.hotelbook.service.RoomService] - Updating room with id: 1
+2026-04-21 18:15:46 [ WARN] [com.hotelbook.service.RoomService] - Update failed - invalid price 0.0 for room 1
+2026-04-21 18:15:46 [ INFO] [com.hotelbook.service.RoomService] - Deleting room with id: 1
+2026-04-21 18:15:46 [ INFO] [com.hotelbook.service.RoomService] - Room 1 deleted successfully
+2026-04-21 18:15:46 [ INFO] [com.hotelbook.service.RoomService] - Creating room: number=102, type=Single, price=0.0
+2026-04-21 18:15:46 [ WARN] [com.hotelbook.service.RoomService] - Room creation failed - invalid price: 0.0
+2026-04-21 18:15:46 [ INFO] [com.hotelbook.service.RoomService] - Updating room with id: 1
+2026-04-21 18:15:46 [ INFO] [com.hotelbook.service.RoomService] - Room 1 updated successfully
+2026-04-21 18:15:46 [ INFO] [com.hotelbook.service.RoomService] - Deleting room with id: 999
+2026-04-21 18:15:46 [ WARN] [com.hotelbook.service.RoomService] - Delete failed - room with id 999 not found
+2026-04-21 18:15:46 [ INFO] [com.hotelbook.service.RoomService] - Updating room with id: 1
+2026-04-21 18:15:46 [ WARN] [com.hotelbook.service.RoomService] - Update failed - room with id 1 not found
+2026-04-21 18:15:46 [DEBUG] [com.hotelbook.service.RoomService] - Fetching room by id: 999
+2026-04-21 18:15:46 [ WARN] [com.hotelbook.service.RoomService] - Room with id 999 not found
+2026-04-21 18:15:46 [DEBUG] [com.hotelbook.service.RoomService] - Fetching all rooms
+2026-04-21 18:15:46 [DEBUG] [com.hotelbook.service.RoomService] - Found 1 rooms

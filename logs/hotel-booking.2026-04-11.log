@@ -1,0 +1,32 @@
+2026-04-11 18:44:12 [ INFO] [com.hotelbook.service.GuestService] - Creating guest with email: alice@example.com
+2026-04-11 18:44:12 [ INFO] [com.hotelbook.service.GuestService] - Guest created successfully with id: 1, name: Alice Johnson
+2026-04-11 18:44:12 [ INFO] [com.hotelbook.service.GuestService] - Creating guest with email: alice@example.com
+2026-04-11 18:44:12 [ WARN] [com.hotelbook.service.GuestService] - Guest creation failed - email alice@example.com already exists
+2026-04-11 18:44:12 [DEBUG] [com.hotelbook.service.GuestService] - Fetching guest by id: 1
+2026-04-11 18:44:12 [DEBUG] [com.hotelbook.service.GuestService] - Fetching all guests
+2026-04-11 18:44:12 [DEBUG] [com.hotelbook.service.GuestService] - Found 1 guests
+2026-04-11 18:44:12 [ INFO] [com.hotelbook.service.GuestService] - Updating guest with id: 1
+2026-04-11 18:44:12 [ WARN] [com.hotelbook.service.GuestService] - Update failed - guest with id 1 not found
+2026-04-11 18:44:12 [DEBUG] [com.hotelbook.service.GuestService] - Fetching guest by id: 999
+2026-04-11 18:44:12 [ INFO] [com.hotelbook.service.GuestService] - Deleting guest with id: 1
+2026-04-11 18:44:12 [ INFO] [com.hotelbook.service.GuestService] - Guest 1 deleted successfully
+2026-04-11 18:44:12 [ INFO] [com.hotelbook.service.GuestService] - Updating guest with id: 1
+2026-04-11 18:44:12 [ INFO] [com.hotelbook.service.GuestService] - Guest 1 updated successfully
+2026-04-11 18:44:12 [ INFO] [com.hotelbook.service.GuestService] - Deleting guest with id: 999
+2026-04-11 18:44:12 [ WARN] [com.hotelbook.service.GuestService] - Delete failed - guest with id 999 not found
+2026-04-11 18:47:16 [ INFO] [com.hotelbook.service.GuestService] - Creating guest with email: alice@example.com
+2026-04-11 18:47:16 [ INFO] [com.hotelbook.service.GuestService] - Guest created successfully with id: 1, name: Alice Johnson
+2026-04-11 18:47:16 [ INFO] [com.hotelbook.service.GuestService] - Creating guest with email: alice@example.com
+2026-04-11 18:47:16 [ WARN] [com.hotelbook.service.GuestService] - Guest creation failed - email alice@example.com already exists
+2026-04-11 18:47:16 [DEBUG] [com.hotelbook.service.GuestService] - Fetching guest by id: 1
+2026-04-11 18:47:16 [DEBUG] [com.hotelbook.service.GuestService] - Fetching all guests
+2026-04-11 18:47:16 [DEBUG] [com.hotelbook.service.GuestService] - Found 1 guests
+2026-04-11 18:47:16 [ INFO] [com.hotelbook.service.GuestService] - Updating guest with id: 1
+2026-04-11 18:47:16 [ WARN] [com.hotelbook.service.GuestService] - Update failed - guest with id 1 not found
+2026-04-11 18:47:16 [DEBUG] [com.hotelbook.service.GuestService] - Fetching guest by id: 999
+2026-04-11 18:47:16 [ INFO] [com.hotelbook.service.GuestService] - Deleting guest with id: 1
+2026-04-11 18:47:16 [ INFO] [com.hotelbook.service.GuestService] - Guest 1 deleted successfully
+2026-04-11 18:47:16 [ INFO] [com.hotelbook.service.GuestService] - Updating guest with id: 1
+2026-04-11 18:47:16 [ INFO] [com.hotelbook.service.GuestService] - Guest 1 updated successfully
+2026-04-11 18:47:16 [ INFO] [com.hotelbook.service.GuestService] - Deleting guest with id: 999
+2026-04-11 18:47:16 [ WARN] [com.hotelbook.service.GuestService] - Delete failed - guest with id 999 not found

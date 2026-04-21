@@ -19,7 +19,7 @@ public class Review {
     private int id;
 
     /**
-     * Рейтинг (оценка) отеля/номера
+     * Рейтинг отеля/номера
      * Значение от 1 до 5
      */
     @Column(nullable = false)
@@ -75,8 +75,6 @@ public class Review {
         this.createdAt = LocalDateTime.now();
     }
 
-           //----- ГЕТТЕРЫ  -----
-
     public int getId() {
         return id;
     }
@@ -100,8 +98,6 @@ public class Review {
     public Room getRoom() {
         return room;
     }
-
-    //----- СЕТТЕРЫ -----
 
     public void setId(int id) {
         this.id = id;

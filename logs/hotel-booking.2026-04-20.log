@@ -1,0 +1,23 @@
+2026-04-20 09:21:20 [DEBUG] [com.hotelbook.service.RoomService] - Calculating average rating
+2026-04-20 09:21:20 [DEBUG] [com.hotelbook.service.RoomService] - Fetching all reviews
+2026-04-20 09:21:20 [DEBUG] [com.hotelbook.service.RoomService] - Found 0 reviews
+2026-04-20 09:21:20 [DEBUG] [com.hotelbook.service.RoomService] - No reviews found, returning 0.0
+2026-04-20 09:21:20 [DEBUG] [com.hotelbook.service.RoomService] - Fetching review by id: 1
+2026-04-20 09:21:20 [DEBUG] [com.hotelbook.service.RoomService] - Fetching review by id: 999
+2026-04-20 09:21:20 [ WARN] [com.hotelbook.service.RoomService] - Review with id 999 not found
+2026-04-20 09:21:20 [DEBUG] [com.hotelbook.service.RoomService] - Fetching reviews by rating: 5
+2026-04-20 09:21:20 [DEBUG] [com.hotelbook.service.RoomService] - Found 1 reviews with rating 5
+2026-04-20 09:21:20 [ INFO] [com.hotelbook.service.RoomService] - Creating review: rating=5, guest=alice@example.com, room=101
+2026-04-20 09:21:20 [ WARN] [com.hotelbook.service.RoomService] - Review creation failed - comment too short: 5 characters
+2026-04-20 09:21:20 [DEBUG] [com.hotelbook.service.RoomService] - Fetching all reviews
+2026-04-20 09:21:20 [DEBUG] [com.hotelbook.service.RoomService] - Found 1 reviews
+2026-04-20 09:21:20 [DEBUG] [com.hotelbook.service.RoomService] - Fetching reviews by rating: 0
+2026-04-20 09:21:20 [ WARN] [com.hotelbook.service.RoomService] - Invalid rating requested: 0
+2026-04-20 09:21:20 [DEBUG] [com.hotelbook.service.RoomService] - Fetching reviews by rating: 6
+2026-04-20 09:21:20 [ WARN] [com.hotelbook.service.RoomService] - Invalid rating requested: 6
+2026-04-20 09:21:20 [DEBUG] [com.hotelbook.service.RoomService] - Calculating average rating
+2026-04-20 09:21:20 [DEBUG] [com.hotelbook.service.RoomService] - Fetching all reviews
+2026-04-20 09:21:20 [DEBUG] [com.hotelbook.service.RoomService] - Found 3 reviews
+2026-04-20 09:21:20 [DEBUG] [com.hotelbook.service.RoomService] - Average rating calculated: 4.0 (from 3 reviews
+2026-04-20 09:21:20 [ INFO] [com.hotelbook.service.RoomService] - Creating review: rating=5, guest=alice@example.com, room=101
+2026-04-20 09:21:20 [ INFO] [com.hotelbook.service.RoomService] - Review created successfully with id: 1

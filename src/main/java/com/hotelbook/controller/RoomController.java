@@ -15,13 +15,11 @@ import java.util.List;
 public class RoomController {
 
     /**
-     * RoomService - нужен для обработки бизнес-логики
-     * Spring внедрит этот объект автоматически
+     * RoomService - для обработки бизнес-логики
      */
     private RoomService roomService;
 
     /**
-     * Constructor Injection - внедрение зависимости через конструктор
      * @param roomService - сервис для работы с номерами
      */
     public RoomController(RoomService roomService) {
@@ -63,7 +61,6 @@ public class RoomController {
 
     /**
      * DELETE /api/rooms/{id} - удалить номер
-     * @PathVariable int id - ID номера для удаления
      */
     @DeleteMapping("/{id}")
     public void deleteRoom(@PathVariable int id) {

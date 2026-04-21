@@ -49,7 +49,6 @@ public class BookingController {
      * - GET /api/bookings/status/PENDING - все ожидающие бронирования
      * - GET /api/bookings/status/CONFIRMED - все подтвержденные
      * - GET /api/bookings/status/CANCELLED - все отменённые
-     * @return List<Booking> - список бронирований с этим статусом
      */
     @GetMapping("/status/{status}")
     public List<Booking> getBookingsByStatus(@PathVariable String status) {
@@ -61,7 +60,6 @@ public class BookingController {
      * @param guestId - ID гостя
      * @param roomId - ID номера
      * @param booking - данные бронирования (даты и цена)
-     * @return Booking - сохранённое бронирование с ID
      */
     @PostMapping
     public Booking createBooking(
@@ -95,7 +93,9 @@ public class BookingController {
         return bookingService.cancelBooking(id);
     }
 
-    //DELETE /api/bookings/{id} - удалить бронирование
+    /**DELETE /api/bookings/{id} - удалить бронирование
+     * @param id
+     */
     @DeleteMapping("/{id}")
     public void deleteBooking(@PathVariable int id) {
         bookingService.deleteBooking(id);

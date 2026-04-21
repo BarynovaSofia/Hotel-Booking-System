@@ -12,7 +12,6 @@ public class GlobalExceptionHandler {
      * Обработчик для ResourceNotFoundException (ресурс не найден)
      * @param ex - само исключение (содержит сообщение об ошибке)
      * @param request - информация о HTTP запросе (содержит URL где произошла ошибка)
-     * @return ResponseEntity - HTTP ответ с кодом 404 и JSON телом
      */
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleResourceNotFoundException(
@@ -34,7 +33,6 @@ public class GlobalExceptionHandler {
      * Обработчик для ValidationException (ошибка валидации)
      * @param ex - исключение валидации
      * @param request - информация о запросе
-     * @return ResponseEntity с кодом 400
      */
     @ExceptionHandler(ValidationException.class)
     public ResponseEntity<ErrorResponse> handleValidationException(
@@ -55,7 +53,6 @@ public class GlobalExceptionHandler {
      * Обработчик для IllegalArgumentException (общее исключение для неправильных аргументов)
      * @param ex - исключение
      * @param request - информация о запросе
-     * @return ResponseEntity с кодом 400
      */
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<ErrorResponse> handleIllegalArgumentException(
@@ -76,7 +73,6 @@ public class GlobalExceptionHandler {
      * Обработчик для всех остальных исключений (ошибка сервера)
      * @param ex - любое исключение
      * @param request - информация о запросе
-     * @return ResponseEntity с кодом 500
      */
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleGeneralException(

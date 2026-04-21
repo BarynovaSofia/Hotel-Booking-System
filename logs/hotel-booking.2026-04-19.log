@@ -1,0 +1,16 @@
+2026-04-19 17:26:53 [ INFO] [com.hotelbook.service.AuthService] - Login attempt for email: test@example.com
+2026-04-19 17:26:53 [ WARN] [com.hotelbook.service.AuthService] - Login failed - account disabled for email: test@example.com
+2026-04-19 17:26:53 [ INFO] [com.hotelbook.service.AuthService] - Login attempt for email: test@example.com
+2026-04-19 17:26:53 [ INFO] [com.hotelbook.service.AuthService] - Login successful for email: test@example.com, role: GUEST
+2026-04-19 17:26:53 [ INFO] [com.hotelbook.service.AuthService] - Login attempt for email: test@example.com
+2026-04-19 17:26:53 [ WARN] [com.hotelbook.service.AuthService] - Login failed - user with email test@example.com not found
+2026-04-19 17:26:53 [DEBUG] [com.hotelbook.service.AuthService] - Fetching user by email: test@example.com
+2026-04-19 17:26:53 [ WARN] [com.hotelbook.service.AuthService] - 
+2026-04-19 17:26:53 [ INFO] [com.hotelbook.service.AuthService] - Login attempt for email: test@example.com
+2026-04-19 17:26:53 [ WARN] [com.hotelbook.service.AuthService] - Login failed - invalid password for email: test@example.com
+2026-04-19 17:26:53 [ INFO] [com.hotelbook.service.AuthService] - Attempting to register new user with email: test@example.com
+2026-04-19 17:26:53 [ WARN] [com.hotelbook.service.AuthService] - Registration failed - user with email test@example.com already exists
+2026-04-19 17:26:53 [DEBUG] [com.hotelbook.service.AuthService] - Fetching user by email: test@example.com
+2026-04-19 17:26:53 [DEBUG] [com.hotelbook.service.AuthService] - User found: id=1, role=GUEST
+2026-04-19 17:26:53 [ INFO] [com.hotelbook.service.AuthService] - Attempting to register new user with email: test@example.com
+2026-04-19 17:26:53 [ INFO] [com.hotelbook.service.AuthService] - User registered successfully with id: 1, email: test@example.com, role: GUEST

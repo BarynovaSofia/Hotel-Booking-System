@@ -21,7 +21,6 @@ public class SecurityConfig {
     /**
      * @param http - объект для конфигурации HTTP безопасности
      * @param jwtAuthenticationFilter - наш фильтр для проверки JWT
-     * @return SecurityFilterChain - цепочка фильтров
      * @throws Exception - если что-то не так с конфигурацией
      */
     @Bean

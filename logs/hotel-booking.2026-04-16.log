@@ -1,0 +1,26 @@
+2026-04-16 13:08:33 [ INFO] [c.hotelbook.service.BookingService] - Confirming booking with id: 999
+2026-04-16 13:08:33 [DEBUG] [c.hotelbook.service.BookingService] - Fetching booking by id: 999
+2026-04-16 13:08:33 [ WARN] [c.hotelbook.service.BookingService] - Booking with id 999 not found
+2026-04-16 13:08:33 [ INFO] [c.hotelbook.service.BookingService] - Creating booking for guest: alice@example.com, room: 101, checkIn: 2026-04-15, checkOut: 2026-04-19,
+2026-04-16 13:08:33 [ WARN] [c.hotelbook.service.BookingService] - Booking creation failed - check-in date in the past: 2026-04-15
+2026-04-16 13:08:33 [ INFO] [c.hotelbook.service.BookingService] - Deleting booking with id: 999
+2026-04-16 13:08:33 [ WARN] [c.hotelbook.service.BookingService] - Delete failed - booking with id 999 not found
+2026-04-16 13:08:33 [DEBUG] [c.hotelbook.service.BookingService] - Fetching booking by id: 1
+2026-04-16 13:08:33 [DEBUG] [c.hotelbook.service.BookingService] - Fetching booking by id: 999
+2026-04-16 13:08:33 [ WARN] [c.hotelbook.service.BookingService] - Booking with id 999 not found
+2026-04-16 13:08:33 [ INFO] [c.hotelbook.service.BookingService] - Cancelling booking with id: 1
+2026-04-16 13:08:33 [DEBUG] [c.hotelbook.service.BookingService] - Fetching booking by id: 1
+2026-04-16 13:08:33 [ INFO] [c.hotelbook.service.BookingService] - Booking 1 cancelled successfully
+2026-04-16 13:08:33 [ INFO] [c.hotelbook.service.BookingService] - Creating booking for guest: alice@example.com, room: 101, checkIn: 2026-04-21, checkOut: 2026-04-17,
+2026-04-16 13:08:33 [ WARN] [c.hotelbook.service.BookingService] - Booking creation failed - invalid dates: checkIn=2026-04-21, checkOut=2026-04-17
+2026-04-16 13:08:33 [ INFO] [c.hotelbook.service.BookingService] - Creating booking for guest: alice@example.com, room: 101, checkIn: 2026-04-17, checkOut: 2026-04-21,
+2026-04-16 13:08:33 [ WARN] [c.hotelbook.service.BookingService] - Booking creation failed - invalid price: 0.0
+2026-04-16 13:08:33 [ INFO] [c.hotelbook.service.BookingService] - Deleting booking with id: 1
+2026-04-16 13:08:33 [ INFO] [c.hotelbook.service.BookingService] - Booking 1 deleted successfully
+2026-04-16 13:08:33 [ INFO] [c.hotelbook.service.BookingService] - Creating booking for guest: alice@example.com, room: 101, checkIn: 2026-04-17, checkOut: 2026-04-21,
+2026-04-16 13:08:33 [ INFO] [c.hotelbook.service.BookingService] - Booking created successfully with id: 1, status: PENDING, totalPrice: 400.0
+2026-04-16 13:08:33 [ INFO] [c.hotelbook.service.BookingService] - Confirming booking with id: 1
+2026-04-16 13:08:33 [DEBUG] [c.hotelbook.service.BookingService] - Fetching booking by id: 1
+2026-04-16 13:08:33 [ INFO] [c.hotelbook.service.BookingService] - Booking 1 confirmed successfully
+2026-04-16 13:08:33 [DEBUG] [c.hotelbook.service.BookingService] - Fetching all bookings
+2026-04-16 13:08:33 [DEBUG] [c.hotelbook.service.BookingService] - Found 1 bookings

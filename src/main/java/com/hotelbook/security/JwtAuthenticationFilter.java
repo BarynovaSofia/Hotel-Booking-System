@@ -58,7 +58,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     /**
      * Извлечь JWT токен из заголовка Authorization
      * @param request - HTTP запрос
-     * @return JWT токен (без "Bearer ") или null если не найден
      */
     private String getJwtFromRequest(HttpServletRequest request) {
         String bearerToken = request.getHeader("Authorization");

@@ -1,5 +1,6 @@
 package com.hotelbook.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -11,7 +12,6 @@ import java.util.List;
 
 /**
  * Guest - Entity класс для представления гостя (посетителя отеля)
- * @Table(name = "guests") - название таблицы в БД будет "guests"
  */
 
 @Entity
@@ -57,10 +57,12 @@ public class Guest {
     // ----- ОТНОШЕНИЯ -----
 
     //Список всех бронирований этого гостя
+    @JsonIgnore
     @OneToMany(mappedBy = "guest", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     private List<Booking> bookings = new ArrayList<>();
 
     //Список всех отзывов которые написал этот гость
+    @JsonIgnore
     @OneToMany(mappedBy = "guest", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     private List<Review> reviews = new ArrayList<>();
 
@@ -89,8 +91,6 @@ public class Guest {
         this.bookings = new ArrayList<>();
         this.reviews = new ArrayList<>();
     }
-
-    // ----- ГЕТТЕРЫ -----
 
     public int getId() {
         return id;
@@ -124,7 +124,7 @@ public class Guest {
         return reviews;
     }
 
-    // ----- СЕТТЕРЫ -----
+
 
     public void setId(int id) {
         this.id = id;

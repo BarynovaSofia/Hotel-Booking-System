@@ -27,10 +27,6 @@ public class ErrorResponse {
 
     /**
      * Конструктор с основными параметрами
-     * @param status - HTTP статус код
-     * @param error - тип ошибки
-     * @param message - сообщение об ошибке
-     * @param path - путь где произошла ошибка
      */
     public ErrorResponse(int status, String error, String message, String path) {
         this.timestamp = LocalDateTime.now();

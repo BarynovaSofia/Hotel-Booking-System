@@ -4,6 +4,8 @@ import com.hotelbook.entity.Guest;
 import com.hotelbook.exception.ResourceNotFoundException;
 import com.hotelbook.exception.ValidationException;
 import com.hotelbook.repository.GuestRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -11,6 +13,8 @@ import java.util.List;
 // GuestService - сервис для обработки бизнес-логики гостей
 @Service
 public class GuestService {
+    private static final Logger logger = LoggerFactory.getLogger(GuestService.class);
+
     private GuestRepository guestRepository;
 
     public GuestService(GuestRepository guestRepository) {
@@ -19,64 +23,87 @@ public class GuestService {
 
     // Получить всех гостей из БД
     public List<Guest> getAllGuests() {
-        return guestRepository.findAll();
+        logger.debug("Fetching all guests");
+        List<Guest> guests = guestRepository.findAll();
+        logger.debug("Found {} guests", guests.size());
+        return guests;
     }
 
     /**
      * Получить гостя по ID
-     * @param id - ID гостя для поиска
      * @throws ResourceNotFoundException если гость не найден
      */
     public Guest getGuestById(int id) {
+        logger.debug("Fetching guest by id: {}", id);
         return guestRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Guest with id " + id + " not found"));
+                .orElseThrow(() -> {
+                    return new ResourceNotFoundException("Guest with id " + id + " not found");
+                });
     }
 
     /**
      * Получить гостя по email
-     * @param email - email гостя для поиска
      * @throws ResourceNotFoundException
      */
     public Guest getGuestByEmail(String email) {
+        logger.debug("Fetching guest by email: {}", email);
         return guestRepository.findByEmailIgnoreCase(email)
-                .orElseThrow(() -> new ResourceNotFoundException("Guest not found with email: " + email + " not found"));
+                .orElseThrow(() -> {
+                    logger.warn("Guest with email {} not found", email);
+                    return new ResourceNotFoundException("Guest not found with email: " + email);
+                });
 
     }
 
     /**
      * Создать нового гостя (зарегистрировать в системе)
-     * @param guest - объект гостя для сохранения
-     * @return Guest - сохранённый гость (с ID)
      * @throws ValidationException если email уже зарегистрирован
      */
     public Guest createGuest(Guest guest) {
+        logger.info("Creating guest with email: {}", guest.getEmail());
+
         if (guestRepository.existsByEmailIgnoreCase(guest.getEmail())) {
+            logger.warn("Guest creation failed - email {} already exists", guest.getEmail());
+
             throw new ValidationException("Guest with email " + guest.getEmail() + " already exists. Email must be unique.");
         }
-        return guestRepository.save(guest);
+        Guest saved = guestRepository.save(guest);
+        logger.info("Guest created successfully with id: {}, name: {} {}",
+                saved.getId(), saved.getFirstName(), saved.getLastName());
+        return saved;
     }
 
     /**
      * Обновить информацию гостя
-     * @param guest - гость с обновлёнными данными (должен содержать ID)
-     * @return Guest - обновленный гость
      * @throws ResourceNotFoundException если гость с таким ID не существует
      */
     public Guest updateGuest(Guest guest) {
+        logger.info("Updating guest with id: {}", guest.getId());
+
         if (!guestRepository.existsById(guest.getId())) {
-            throw new ResourceNotFoundException("" + guest.getId() + " not found. Cannot update non-existent guest.");
+            logger.warn("Update failed - guest with id {} not found", guest.getId());
+            throw new ResourceNotFoundException("Guest with id " + guest.getId() +
+                    " not found. Cannot update non-existent guest.");
         }
-        return guestRepository.save(guest);
+        Guest update = guestRepository.save(guest);
+        logger.info("Guest {} updated successfully", update.getId());
+        return update;
     }
 
     /**
      * Удалить гостя по ID
-     * @param id - ID гостя для удаления
      * @throws ResourceNotFoundException если гость не найден
      */
     public void deleteGuest(int id) {
+        logger.info("Deleting guest with id: {}", id);
+
         if (!guestRepository.existsById(id)) {
-            throw new ResourceNotFoundException("Guest with id " + id + " not found. Cannot delete non-existent guest.");
+            logger.warn("Delete failed - guest with id {} not found", id);
+            throw new ResourceNotFoundException("Guest with id " + id +
+                    " not found. Cannot delete non-existent guest.");
         }
+
+        guestRepository.deleteById(id);
+        logger.info("Guest {} deleted successfully", id);
     }
 }

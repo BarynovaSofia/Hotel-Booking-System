@@ -11,7 +11,6 @@ public interface ReviewRepository extends JpaRepository<Review, Integer> {
     /**
      * Найти все отзывы с определённым рейтингом
      * @param rating - рейтинг для поиска (1-5)
-     * @return List<Review> - список отзывов с этим рейтингом
      */
     List<Review> findByRating(int rating);
 }

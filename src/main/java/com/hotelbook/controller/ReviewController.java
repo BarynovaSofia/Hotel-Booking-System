@@ -18,7 +18,6 @@ public class ReviewController {
     private ReviewService reviewService;
 
     /**
-     * Constructor Injection - внедрение зависимости через конструктор
      * @param reviewService - сервис для работы с отзывами
      */
     public ReviewController(ReviewService reviewService) {
@@ -27,7 +26,6 @@ public class ReviewController {
 
     /**
      * GET /api/reviews - получить все отзывы
-     * @return List<Review> - список всех отзывов в формате JSON
      */
     @GetMapping
     public List<Review> getAllReviews() {
@@ -36,7 +34,6 @@ public class ReviewController {
 
     /**
      * GET /api/reviews/{id} - получить отзыв по ID
-     * @return Review - отзыв в формате JSON
      */
     @GetMapping("/{id}")
     public Review getReviewById(@PathVariable int id) {
@@ -48,7 +45,6 @@ public class ReviewController {
      * Примеры:
      * - GET /api/reviews/rating/5 - все отличные отзывы
      * - GET /api/reviews/rating/1 - все плохие отзывы
-     * @return List<Review> - список отзывов с этим рейтингом
      */
     @GetMapping("/rating/{rating}")
     public List<Review> getReviewsByRating(@PathVariable int rating) {
@@ -57,7 +53,6 @@ public class ReviewController {
 
     /**
      * GET /api/reviews/average - получить средний рейтинг
-     * @return double - средний рейтинг всех отзывов
      */
     @GetMapping("/average")
     public double getAverageRating() {
@@ -66,7 +61,6 @@ public class ReviewController {
 
     /**
      * POST /api/reviews - создать новый отзыв
-     * @return Review - сохранённый отзыв (с ID и датой создания)
      */
     @PostMapping
     public Review createReview(@RequestBody Review review) {
@@ -75,7 +69,6 @@ public class ReviewController {
 
     /**
      * PUT /api/reviews/{id} - обновить отзыв
-     * @return Review - обновленный отзыв
      */
     @PutMapping("/{id}")
     public Review updateReview(@PathVariable int id, @RequestBody Review review) {
@@ -83,7 +76,9 @@ public class ReviewController {
         return reviewService.updateReview(review);
     }
 
-    //DELETE /api/reviews/{id} - удалить отзыв
+   /**
+    DELETE /api/reviews/{id} - удалить отзыв
+    */
     @DeleteMapping("/{id}")
     public void deleteReview(@PathVariable int id) {
         reviewService.deleteReview(id);
